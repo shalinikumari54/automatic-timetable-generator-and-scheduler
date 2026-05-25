@@ -1,0 +1,449 @@
+/* ========================================
+   MODERN ADMIN LAYOUT - ENHANCED UI
+   ======================================== */
+
+.admin-layout { 
+  display: grid; 
+  grid-template-columns: 280px 1fr; 
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8faff 0%, #ffffff 100%);
+}
+
+/* ========================================
+   SIDEBAR - MODERN DESIGN
+   ======================================== */
+.sidebar { 
+  background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+  border-right: none;
+  padding: 2rem 1.25rem; 
+  position: sticky; 
+  top: 0; 
+  height: 100vh; 
+  box-shadow: 4px 0 30px rgba(102, 126, 234, 0.15);
+  overflow-y: auto;
+  animation: slideInLeft 0.5s ease-out;
+}
+
+.brand { 
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 800; 
+  font-size: 1.5rem;
+  margin-bottom: 2.5rem; 
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.brand:hover {
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.brand .dot { 
+  font-size: 1.75rem;
+  color: #fbbf24;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.side-nav { 
+  display: grid; 
+  gap: 0.5rem; 
+}
+
+.side-nav a { 
+  padding: 1rem 1.25rem; 
+  border-radius: 12px; 
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  text-decoration: none;
+}
+
+.side-nav a::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 4px;
+  background: #fbbf24;
+  transform: scaleY(0);
+  transition: transform 0.3s ease;
+  border-radius: 0 4px 4px 0;
+}
+
+.side-nav a:hover { 
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  transform: translateX(8px);
+}
+
+.side-nav a:hover::before {
+  transform: scaleY(1);
+}
+
+.side-nav a.active { 
+  color: white;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  transform: translateX(8px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.side-nav a.active::before {
+  transform: scaleY(1);
+  background: white;
+}
+
+.ico { 
+  width: 1.25rem; 
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  transition: transform 0.3s ease;
+}
+
+.side-nav a:hover .ico {
+  transform: scale(1.2);
+}
+
+/* ========================================
+   MAIN CONTENT AREA
+   ======================================== */
+.main { 
+  display: grid; 
+  grid-template-rows: auto 1fr; 
+  animation: fadeIn 0.5s ease-out;
+}
+
+.topbar { 
+  display: flex; 
+  align-items: center; 
+  justify-content: space-between; 
+  padding: 1.25rem 2rem; 
+  border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+  background: white;
+  position: sticky; 
+  top: 0; 
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  animation: slideDown 0.5s ease-out;
+}
+
+.breadcrumbs { 
+  display: inline-flex; 
+  gap: 0.5rem; 
+  color: #64748b;
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.crumb {
+  transition: color 0.3s ease;
+}
+
+.crumb:hover {
+  color: #667eea;
+}
+
+.crumb:after { 
+  content: '›'; 
+  margin: 0 0.5rem; 
+  color: rgba(102, 126, 234, 0.4);
+  font-weight: 300;
+}
+
+.crumb:last-child:after { 
+  content: ''; 
+}
+
+.crumb:last-child {
+  color: #667eea;
+  font-weight: 600;
+}
+
+.user-menu { 
+  display: inline-flex; 
+  gap: 0.75rem; 
+  align-items: center; 
+}
+
+.avatar { 
+  font-size: 1.5rem;
+  padding: 0.5rem;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(168, 85, 247, 0.1));
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.avatar:hover {
+  transform: rotate(10deg) scale(1.1);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+}
+
+/* ========================================
+   CONTENT AREA
+   ======================================== */
+.content { 
+  padding: 2rem; 
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.card { 
+  background: white;
+  border: 1px solid rgba(102, 126, 234, 0.1);
+  border-radius: 16px; 
+  padding: 1.5rem; 
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  animation: fadeInScale 0.5s ease-out both;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(102, 126, 234, 0.15);
+  border-color: rgba(102, 126, 234, 0.3);
+}
+
+.card:hover::before {
+  transform: scaleX(1);
+}
+
+.grid-2 { 
+  display: grid; 
+  gap: 1.5rem; 
+  grid-template-columns: 1fr; 
+}
+
+@media (min-width: 800px) { 
+  .grid-2 { 
+    grid-template-columns: repeat(2, 1fr); 
+  } 
+}
+
+.row-conflict { 
+  background: linear-gradient(135deg, rgba(239,68,68,.1), rgba(239,68,68,.05));
+  animation: shake 0.5s ease;
+}
+
+.result-tabs details { 
+  margin-bottom: 1rem; 
+  border: 1px solid rgba(102, 126, 234, 0.2);
+  border-radius: 12px; 
+  padding: 1rem; 
+  background: white;
+  transition: all 0.3s ease;
+}
+
+.result-tabs details:hover {
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.1);
+}
+
+.result-tabs summary { 
+  font-weight: 600; 
+  cursor: pointer;
+  color: #667eea;
+  transition: color 0.3s ease;
+}
+
+.result-tabs summary:hover {
+  color: #764ba2;
+}
+
+/* ========================================
+   TIMETABLE GRID - ENHANCED
+   ======================================== */
+.timetable-grid { 
+  border-collapse: separate; 
+  border-spacing: 0; 
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.timetable-grid thead th { 
+  position: sticky; 
+  top: 0; 
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  font-weight: 700; 
+  padding: 1rem; 
+  text-align: left;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+  transition: background 0.3s ease;
+}
+
+.timetable-grid thead th:hover {
+  background: linear-gradient(135deg, #764ba2, #667eea);
+}
+
+.timetable-grid td { 
+  border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+  padding: 1rem; 
+  vertical-align: top; 
+  min-width: 10rem;
+  transition: all 0.3s ease;
+  background: white;
+}
+
+.timetable-grid tr:hover td {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(168, 85, 247, 0.02));
+}
+
+.timetable-grid .tt-day { 
+  font-weight: 600; 
+  white-space: nowrap;
+  color: #667eea;
+}
+
+.timetable-grid .tt-break, 
+.timetable-grid .tt-lunch { 
+  text-align: center; 
+  font-weight: 700; 
+  color: #64748b;
+  background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+@media (max-width: 900px) {
+  .admin-layout { 
+    grid-template-columns: 1fr; 
+  }
+  
+  .sidebar { 
+    position: static; 
+    height: auto; 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.5rem;
+    padding: 1rem;
+  }
+  
+  .side-nav { 
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+  
+  .side-nav a { 
+    text-align: center;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.875rem;
+  }
+  
+  .content {
+    padding: 1rem;
+  }
+}
+
+
